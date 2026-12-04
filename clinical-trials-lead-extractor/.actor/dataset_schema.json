@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Clinical Trials Leads Overview",
+      "transformation": {
+        "fields": [
+          "nctId",
+          "briefTitle",
+          "overallStatus",
+          "phases",
+          "leadSponsor",
+          "enrollmentCount",
+          "primaryContactName",
+          "primaryContactEmail",
+          "primaryContactPhone",
+          "studyUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nctId": { "label": "NCT ID", "format": "text" },
+          "briefTitle": { "label": "Title", "format": "text" },
+          "overallStatus": { "label": "Status", "format": "text" },
+          "phases": { "label": "Phases", "format": "text" },
+          "leadSponsor": { "label": "Sponsor", "format": "text" },
+          "enrollmentCount": { "label": "Enrollment", "format": "number" },
+          "primaryContactName": { "label": "Contact Name", "format": "text" },
+          "primaryContactEmail": { "label": "Contact Email", "format": "text" },
+          "primaryContactPhone": { "label": "Contact Phone", "format": "text" },
+          "studyUrl": { "label": "Study URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

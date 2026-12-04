@@ -1,0 +1,49 @@
+{
+  "title": "SEC Form 4 Insider Trading Tracker Input",
+  "description": "Track open-market insider buys and sells directly from official SEC EDGAR Form 4 XML filings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Stock Tickers",
+      "type": "array",
+      "description": "List of US public company tickers to monitor (e.g., NVDA, AAPL, MSFT, PLTR).",
+      "editor": "stringList",
+      "prefill": ["NVDA", "AAPL"],
+      "example": ["NVDA", "AAPL", "TSLA", "PLTR"]
+    },
+    "transactionFilter": {
+      "title": "Transaction Filter",
+      "type": "string",
+      "description": "Filter by open-market buys (P), open-market sales (S), both open-market (P+S), or all Form 4 codes (including grants/exercises).",
+      "enum": ["buys_and_sales", "buys_only", "sales_only", "all"],
+      "enumTitles": ["Open-Market Buys & Sales (P & S)", "Open-Market Buys Only (P)", "Open-Market Sales Only (S)", "All Form 4 Transactions"],
+      "default": "buys_and_sales",
+      "editor": "select"
+    },
+    "daysBack": {
+      "title": "Lookback Window (Days)",
+      "type": "integer",
+      "description": "Only include Form 4 filings submitted within the last N days.",
+      "default": 90,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "minTradeValueUsd": {
+      "title": "Minimum Trade Value (USD)",
+      "type": "integer",
+      "description": "Skip small trades below this dollar threshold (e.g., 50000 for $50K+ whale trades). Set to 0 to include all.",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxFilingsPerTicker": {
+      "title": "Max Form 4 Filings per Ticker",
+      "type": "integer",
+      "description": "Maximum number of recent Form 4 XML filings to parse per ticker.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 200
+    }
+  },
+  "required": ["tickers"]
+}

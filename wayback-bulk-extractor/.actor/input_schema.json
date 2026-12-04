@@ -1,0 +1,71 @@
+{
+  "title": "Wayback Machine Bulk Extractor Input",
+  "description": "Configure target URLs or domains, date filters, deduplication, and optional archived HTML metadata extraction.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs or Domains",
+      "type": "array",
+      "description": "List of URLs or domains to query in the Wayback Machine CDX index (e.g., example.com, https://stripe.com/pricing).",
+      "editor": "stringList",
+      "prefill": ["example.com"],
+      "example": ["stripe.com/pricing", "example.com"]
+    },
+    "matchType": {
+      "title": "URL Match Type",
+      "type": "string",
+      "description": "How to match each URL: exact URL only, URL prefix (all subpaths), or entire domain including subdomains.",
+      "enum": ["exact", "prefix", "domain"],
+      "enumTitles": ["Exact URL", "URL Prefix (path + subpaths)", "Entire Domain (with subdomains)"],
+      "default": "exact",
+      "editor": "select"
+    },
+    "fromYear": {
+      "title": "From Year (Optional)",
+      "type": "integer",
+      "description": "Earliest snapshot year to include (e.g., 2020). Leave empty for full history.",
+      "minimum": 1996,
+      "maximum": 2030,
+      "example": 2020
+    },
+    "toYear": {
+      "title": "To Year (Optional)",
+      "type": "integer",
+      "description": "Latest snapshot year to include (e.g., 2026). Leave empty for latest available.",
+      "minimum": 1996,
+      "maximum": 2030,
+      "example": 2026
+    },
+    "onlyStatus200": {
+      "title": "Only HTTP 200 OK Snapshots",
+      "type": "boolean",
+      "description": "When enabled, returns only successful HTTP 200 captures (recommended for SEO and content research).",
+      "default": true
+    },
+    "collapseBy": {
+      "title": "Deduplication (Collapse)",
+      "type": "string",
+      "description": "Avoid duplicate captures by collapsing identical content hashes (digest) or limiting to 1 capture per month/day.",
+      "enum": ["digest", "timestamp:6", "timestamp:8", "none"],
+      "enumTitles": ["Unique content only (digest)", "One per month (YYYYMM)", "One per day (YYYYMMDD)", "No deduplication"],
+      "default": "digest",
+      "editor": "select"
+    },
+    "maxSnapshotsPerUrl": {
+      "title": "Max Snapshots per URL",
+      "type": "integer",
+      "description": "Maximum number of snapshots to return for each input URL (newest first).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 5000
+    },
+    "extractPageMetadata": {
+      "title": "Extract Archived Page Title, Meta & Text",
+      "type": "boolean",
+      "description": "Fetches each archived HTML snapshot to extract page title, meta description, H1/H2 headings, word count, and a clean text excerpt.",
+      "default": false
+    }
+  },
+  "required": ["urls"]
+}

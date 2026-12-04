@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Wayback Snapshots Overview",
+      "transformation": {
+        "fields": [
+          "inputUrl",
+          "capturedAt",
+          "statusCode",
+          "mimeType",
+          "waybackUrl",
+          "pageTitle",
+          "wordCount",
+          "digest"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputUrl": { "label": "Input URL", "format": "text" },
+          "capturedAt": { "label": "Captured At (UTC)", "format": "text" },
+          "statusCode": { "label": "HTTP", "format": "number" },
+          "mimeType": { "label": "MIME", "format": "text" },
+          "waybackUrl": { "label": "Snapshot URL", "format": "link" },
+          "pageTitle": { "label": "Page Title", "format": "text" },
+          "wordCount": { "label": "Words", "format": "number" },
+          "digest": { "label": "Content Hash", "format": "text" }
+        }
+      }
+    }
+  }
+}

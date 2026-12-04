@@ -1,0 +1,68 @@
+{
+  "title": "ClinicalTrials.gov Lead Extractor Input",
+  "description": "Search active and recruiting clinical trials with sponsor info, enrollment counts, and central contact emails/phones.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "condition": {
+      "title": "Condition / Disease",
+      "type": "string",
+      "description": "Medical condition or disease keyword (e.g., obesity, oncology, type 2 diabetes, alzheimer).",
+      "editor": "textfield",
+      "prefill": "obesity",
+      "example": "obesity"
+    },
+    "intervention": {
+      "title": "Drug / Intervention (Optional)",
+      "type": "string",
+      "description": "Filter by drug, biologic, or therapy name (e.g., semaglutide, GLP-1, CAR-T).",
+      "editor": "textfield",
+      "example": "semaglutide"
+    },
+    "sponsor": {
+      "title": "Sponsor / Company (Optional)",
+      "type": "string",
+      "description": "Filter by sponsor or collaborator organization (e.g., Pfizer, Eli Lilly, Novo Nordisk).",
+      "editor": "textfield",
+      "example": "Eli Lilly"
+    },
+    "location": {
+      "title": "Location / Country (Optional)",
+      "type": "string",
+      "description": "Filter by city, state, or country (e.g., United States, Texas, London).",
+      "editor": "textfield",
+      "example": "United States"
+    },
+    "statuses": {
+      "title": "Recruitment Status",
+      "type": "array",
+      "description": "Filter by overall trial recruitment status.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "RECRUITING",
+          "NOT_YET_RECRUITING",
+          "ACTIVE_NOT_RECRUITING",
+          "ENROLLING_BY_INVITATION",
+          "COMPLETED"
+        ]
+      },
+      "default": ["RECRUITING"]
+    },
+    "onlyWithEmail": {
+      "title": "Only Trials With Contact Email",
+      "type": "boolean",
+      "description": "When enabled, returns only trials that include a central or site contact email address.",
+      "default": false
+    },
+    "maxResults": {
+      "title": "Max Trials to Extract",
+      "type": "integer",
+      "description": "Maximum number of clinical trial records to return.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 5000
+    }
+  }
+}

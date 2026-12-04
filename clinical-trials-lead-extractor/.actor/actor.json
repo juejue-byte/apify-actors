@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "clinical-trials-lead-extractor",
+  "title": "ClinicalTrials.gov Recruiting Trials & Sponsor Contact Extractor",
+  "description": "Extract structured clinical trial leads directly from ClinicalTrials.gov v2 API by condition, drug/intervention, sponsor, status, phase, and location. Outputs flat CRM-ready rows with NCT ID, title, lead sponsor, phase, enrollment count, central contact name/email/phone, site cities, and study URL. Built for biotech sales, CROs, recruiters, and AI agents (MCP).",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

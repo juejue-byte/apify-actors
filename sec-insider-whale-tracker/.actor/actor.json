@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-insider-whale-tracker",
+  "title": "SEC EDGAR Form 4 Insider Trading & Whale Tracker",
+  "description": "Extract real-time SEC Form 4 insider stock buys and sells directly from SEC EDGAR by stock ticker. Parses insider name, title (CEO/CFO/Director/10% Owner), transaction code (open-market buy vs. sale), share count, price per share, total USD value, post-trade holdings, and direct filing URL. Lightweight HTTP/XML Actor for quant models, trading alerts, n8n, and AI agents (MCP).",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

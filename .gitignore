@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+storage/
+apify_storage/
+.DS_Store

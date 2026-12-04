@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEC Form 4 Insider Trades",
+      "transformation": {
+        "fields": [
+          "ticker",
+          "filingDate",
+          "transactionDate",
+          "insiderName",
+          "insiderTitle",
+          "transactionLabel",
+          "shares",
+          "pricePerShare",
+          "totalValueUsd",
+          "filingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": { "label": "Ticker", "format": "text" },
+          "filingDate": { "label": "Filed", "format": "text" },
+          "transactionDate": { "label": "Trade Date", "format": "text" },
+          "insiderName": { "label": "Insider", "format": "text" },
+          "insiderTitle": { "label": "Role / Title", "format": "text" },
+          "transactionLabel": { "label": "Type", "format": "text" },
+          "shares": { "label": "Shares", "format": "number" },
+          "pricePerShare": { "label": "Price ($)", "format": "number" },
+          "totalValueUsd": { "label": "Total ($)", "format": "number" },
+          "filingUrl": { "label": "SEC Filing", "format": "link" }
+        }
+      }
+    }
+  }
+}
