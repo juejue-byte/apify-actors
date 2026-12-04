@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEO Audit Scores",
+      "transformation": {
+        "fields": [
+          "url",
+          "seoScore",
+          "statusCode",
+          "responseTimeMs",
+          "title",
+          "titleLength",
+          "metaDescLength",
+          "h1Count",
+          "imagesMissingAlt",
+          "hasJsonLd",
+          "issueCount"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "seoScore": { "label": "Score (0-100)", "format": "number" },
+          "statusCode": { "label": "HTTP", "format": "number" },
+          "responseTimeMs": { "label": "TTFB (ms)", "format": "number" },
+          "title": { "label": "Title", "format": "text" },
+          "titleLength": { "label": "Title Len", "format": "number" },
+          "metaDescLength": { "label": "Meta Len", "format": "number" },
+          "h1Count": { "label": "H1s", "format": "number" },
+          "imagesMissingAlt": { "label": "Imgs No Alt", "format": "number" },
+          "hasJsonLd": { "label": "Schema", "format": "boolean" },
+          "issueCount": { "label": "Issues", "format": "number" }
+        }
+      }
+    }
+  }
+}

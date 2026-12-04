@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "website-contact-extractor",
+  "title": "Business Website Contact & Social Links Extractor",
+  "description": "Extract public business emails, phone numbers, and social profile URLs (LinkedIn, X/Twitter, Instagram, TikTok, Facebook, YouTube, GitHub) from lists of company websites and their Contact/About pages. Fast HTTP-only Actor built for B2B lead enrichment, Clay, n8n, Make, and MCP AI agents.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

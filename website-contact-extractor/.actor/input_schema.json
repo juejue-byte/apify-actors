@@ -1,0 +1,23 @@
+{
+  "title": "Business Website Contact Extractor Input",
+  "description": "Pass company website URLs to extract public emails, phone numbers, and social links.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Company Website URLs",
+      "type": "array",
+      "description": "List of business domains or URLs to extract public contact details from.",
+      "editor": "stringList",
+      "prefill": ["https://apify.com"],
+      "example": ["https://apify.com", "https://stripe.com"]
+    },
+    "checkContactSubpages": {
+      "title": "Also Check Contact / About Pages",
+      "type": "boolean",
+      "description": "Automatically checks up to 2 discovered Contact/About subpages per domain for emails and phone numbers.",
+      "default": true
+    }
+  },
+  "required": ["urls"]
+}

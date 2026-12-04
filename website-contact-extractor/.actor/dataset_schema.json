@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Extracted Business Contacts",
+      "transformation": {
+        "fields": [
+          "domain",
+          "companyTitle",
+          "primaryEmail",
+          "primaryPhone",
+          "linkedinUrl",
+          "twitterUrl",
+          "instagramUrl",
+          "tiktokUrl",
+          "pagesScanned"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "companyTitle": { "label": "Title", "format": "text" },
+          "primaryEmail": { "label": "Email", "format": "text" },
+          "primaryPhone": { "label": "Phone", "format": "text" },
+          "linkedinUrl": { "label": "LinkedIn", "format": "link" },
+          "twitterUrl": { "label": "X / Twitter", "format": "link" },
+          "instagramUrl": { "label": "Instagram", "format": "link" },
+          "tiktokUrl": { "label": "TikTok", "format": "link" },
+          "pagesScanned": { "label": "Pages", "format": "number" }
+        }
+      }
+    }
+  }
+}

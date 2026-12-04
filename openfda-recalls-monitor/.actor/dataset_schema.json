@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "FDA Enforcement Recalls",
+      "transformation": {
+        "fields": [
+          "category",
+          "reportDate",
+          "classification",
+          "status",
+          "recallingFirm",
+          "state",
+          "recallNumber",
+          "productDescription",
+          "reasonForRecall",
+          "distributionPattern"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "category": { "label": "Category", "format": "text" },
+          "reportDate": { "label": "Report Date", "format": "text" },
+          "classification": { "label": "Severity", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "recallingFirm": { "label": "Recalling Firm", "format": "text" },
+          "state": { "label": "State", "format": "text" },
+          "recallNumber": { "label": "Recall #", "format": "text" },
+          "productDescription": { "label": "Product Description", "format": "text" },
+          "reasonForRecall": { "label": "Reason for Recall", "format": "text" },
+          "distributionPattern": { "label": "Distribution", "format": "text" }
+        }
+      }
+    }
+  }
+}

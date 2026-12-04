@@ -1,0 +1,34 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "iOS App Store Reviews",
+      "transformation": {
+        "fields": [
+          "appId",
+          "country",
+          "rating",
+          "updatedAt",
+          "appVersion",
+          "author",
+          "title",
+          "content"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appId": { "label": "App ID", "format": "text" },
+          "country": { "label": "Country", "format": "text" },
+          "rating": { "label": "Stars", "format": "number" },
+          "updatedAt": { "label": "Date", "format": "text" },
+          "appVersion": { "label": "Version", "format": "text" },
+          "author": { "label": "Author", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "content": { "label": "Review", "format": "text" }
+        }
+      }
+    }
+  }
+}

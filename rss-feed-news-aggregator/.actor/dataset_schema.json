@@ -1,0 +1,30 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Aggregated News & RSS Articles",
+      "transformation": {
+        "fields": [
+          "sourceQuery",
+          "publishedAt",
+          "publisher",
+          "title",
+          "link",
+          "summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "sourceQuery": { "label": "Source / Query", "format": "text" },
+          "publishedAt": { "label": "Published", "format": "text" },
+          "publisher": { "label": "Publisher", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "link": { "label": "Article URL", "format": "link" },
+          "summary": { "label": "Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}

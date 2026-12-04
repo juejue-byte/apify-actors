@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Prediction Markets Overview",
+      "transformation": {
+        "fields": [
+          "platform",
+          "marketId",
+          "question",
+          "yesPrice",
+          "noPrice",
+          "impliedYesPct",
+          "volume24h",
+          "totalVolume",
+          "endDate",
+          "marketUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "platform": { "label": "Platform", "format": "text" },
+          "marketId": { "label": "ID / Ticker", "format": "text" },
+          "question": { "label": "Market Question", "format": "text" },
+          "yesPrice": { "label": "Yes ($)", "format": "number" },
+          "noPrice": { "label": "No ($)", "format": "number" },
+          "impliedYesPct": { "label": "Yes %", "format": "number" },
+          "volume24h": { "label": "24h Vol", "format": "number" },
+          "totalVolume": { "label": "Total Vol", "format": "number" },
+          "endDate": { "label": "Closes", "format": "text" },
+          "marketUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "ios-appstore-reviews-scraper",
+  "title": "iOS App Store Reviews & Ratings Extractor API",
+  "description": "Extract customer reviews, star ratings, app versions, review titles, and timestamps for any iOS app across multiple countries using Apple's official iTunes RSS JSON feed. Filter by rating (e.g., 1-2 star pain-point mining) and keyword. Built for ASO, product research, SaaS competitor monitoring, and MCP AI agents.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

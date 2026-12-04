@@ -1,0 +1,41 @@
+{
+  "title": "iOS App Store Reviews Extractor Input",
+  "description": "Pass iOS App IDs or App Store URLs to extract structured user reviews and star ratings.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "appIds": {
+      "title": "App IDs or App Store URLs",
+      "type": "array",
+      "description": "List of numeric Apple App IDs (e.g., 389801252) or full apps.apple.com URLs.",
+      "editor": "stringList",
+      "prefill": ["389801252"],
+      "example": ["389801252", "https://apps.apple.com/us/app/instagram/id389801252"]
+    },
+    "countries": {
+      "title": "Country Codes",
+      "type": "array",
+      "description": "Two-letter App Store storefront codes (e.g., us, gb, ca, au).",
+      "editor": "stringList",
+      "default": ["us"],
+      "example": ["us", "gb"]
+    },
+    "maxStarRating": {
+      "title": "Max Star Rating Filter (Optional)",
+      "type": "integer",
+      "description": "Set to 2 or 3 to extract only negative/pain-point reviews. Default 5 includes all ratings.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "maxReviewsPerApp": {
+      "title": "Max Reviews per App & Country",
+      "type": "integer",
+      "description": "Apple's RSS feed provides up to 500 most recent reviews (10 pages x 50) per storefront.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 500
+    }
+  },
+  "required": ["appIds"]
+}

@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "openfda-recalls-monitor",
+  "title": "FDA Food, Drug & Medical Device Recalls Monitor (openFDA API)",
+  "description": "Extract real-time US FDA food, pharmaceutical drug, and medical device recall enforcement reports directly from the official openFDA REST API. Filter by category, Class I/II/III severity, state, or keyword into clean JSON/CSV for supply-chain risk monitoring, legal/compliance alerts, and MCP AI agents.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

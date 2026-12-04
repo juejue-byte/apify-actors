@@ -1,0 +1,41 @@
+{
+  "title": "Polymarket & Kalshi Prediction Markets Input",
+  "description": "Pull active prediction markets from Polymarket and/or Kalshi with keyword and volume filters.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "platforms": {
+      "title": "Platforms",
+      "type": "array",
+      "description": "Choose which prediction market platforms to query.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["polymarket", "kalshi"]
+      },
+      "default": ["polymarket", "kalshi"]
+    },
+    "keyword": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Only return markets whose question/title matches this keyword (case-insensitive, e.g., bitcoin, fed, trump, ai).",
+      "editor": "textfield",
+      "example": "bitcoin"
+    },
+    "minVolumeUsd": {
+      "title": "Minimum Total Volume (USD)",
+      "type": "number",
+      "description": "Filter out illiquid markets below this total volume threshold.",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxMarketsPerPlatform": {
+      "title": "Max Markets per Platform",
+      "type": "integer",
+      "description": "Maximum number of markets to return per selected platform.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

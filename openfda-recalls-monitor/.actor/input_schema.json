@@ -1,0 +1,66 @@
+{
+  "title": "openFDA Recalls Monitor Input",
+  "description": "Fetch official FDA enforcement recall reports across Food, Drug, and Medical Device categories via api.fda.gov.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "categories": {
+      "title": "FDA Recall Categories",
+      "type": "array",
+      "description": "Select one or more FDA product categories to monitor.",
+      "editor": "select",
+      "default": ["food", "drug"],
+      "prefill": ["food", "drug"],
+      "items": {
+        "type": "string",
+        "enum": ["food", "drug", "device"],
+        "enumTitles": ["Food", "Drugs / Pharmaceuticals", "Medical Devices"]
+      }
+    },
+    "keyword": {
+      "title": "Keyword Filter (Optional)",
+      "type": "string",
+      "description": "Optional search keyword matched against product description, reason for recall, or recalling firm (e.g., Listeria, undeclared, insulin).",
+      "editor": "textfield",
+      "example": "Listeria"
+    },
+    "classification": {
+      "title": "Recall Severity Classification",
+      "type": "string",
+      "description": "Filter by FDA recall severity class. Class I is the most severe health hazard.",
+      "default": "all",
+      "editor": "select",
+      "enum": ["all", "Class I", "Class II", "Class III"],
+      "enumTitles": [
+        "All Classes",
+        "Class I (Dangerous / Life-Threatening)",
+        "Class II (Temporary / Reversible Hazard)",
+        "Class III (Unlikely Adverse Health Impact)"
+      ]
+    },
+    "state": {
+      "title": "Recalling Firm US State (Optional)",
+      "type": "string",
+      "description": "Optional 2-letter US state code of the recalling firm (e.g., CA, TX, NY).",
+      "editor": "textfield",
+      "example": "CA"
+    },
+    "status": {
+      "title": "Recall Status",
+      "type": "string",
+      "description": "Filter by recall lifecycle status.",
+      "default": "all",
+      "editor": "select",
+      "enum": ["all", "Ongoing", "Completed", "Terminated", "Pending"],
+      "enumTitles": ["All Statuses", "Ongoing", "Completed", "Terminated", "Pending"]
+    },
+    "maxResultsPerCategory": {
+      "title": "Max Recalls per Category",
+      "type": "integer",
+      "description": "Maximum number of recall enforcement records to fetch per selected category (newest first).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  }
+}
