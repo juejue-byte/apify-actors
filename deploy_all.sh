@@ -354,7 +354,7 @@ for actor in "${TARGETS[@]}"; do
     fi
   fi
 
-  if (cd "$ACTOR_DIR" && apify push); then
+  if (cd "$ACTOR_DIR" && apify push --force); then
     if [[ -n "$RESOLVED_TOKEN" ]]; then
       apify_api_helper "sync-seo" "$actor"
     else
