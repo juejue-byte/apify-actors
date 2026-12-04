@@ -1,0 +1,57 @@
+{
+  "title": "Hacker News Search & Trends Scraper Input",
+  "description": "Search Hacker News stories, Show HN launches, Ask HN threads, or Front Page items via the official Algolia API.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Search Keyword (Optional)",
+      "type": "string",
+      "description": "Keyword to search across Hacker News (leave empty to pull latest/top stories for the chosen feed).",
+      "editor": "textfield",
+      "prefill": "AI agent",
+      "example": "AI agent"
+    },
+    "feedType": {
+      "title": "Feed / Content Type",
+      "type": "string",
+      "description": "Filter by Hacker News tag.",
+      "enum": ["story", "front_page", "show_hn", "ask_hn", "job", "comment"],
+      "enumTitles": ["All Stories", "Front Page", "Show HN Launches", "Ask HN Discussions", "YC Jobs", "Comments"],
+      "default": "story",
+      "editor": "select"
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort results by newest date first or by relevance and popularity.",
+      "enum": ["date", "relevance"],
+      "enumTitles": ["Most Recent First", "Most Relevant / Popular"],
+      "default": "date",
+      "editor": "select"
+    },
+    "daysBack": {
+      "title": "Lookback Window (Days)",
+      "type": "integer",
+      "description": "Only return items posted within the last N days (0 = all time).",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "minPoints": {
+      "title": "Minimum Points",
+      "type": "integer",
+      "description": "Skip items with fewer than this many upvotes.",
+      "default": 10,
+      "minimum": 0
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of Hacker News items to extract per run (1 to 2000).",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

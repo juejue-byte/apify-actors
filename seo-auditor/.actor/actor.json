@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "seo-auditor",
+  "title": "SEO Audit Crawler",
+  "description": "Crawl public websites to score on-page SEO (0-100) and audit title tags, meta descriptions, canonicals, headings, image alt text, Open Graph tags, and broken links. Pure HTTP Actor for SEO agencies, audits, and MCP AI agents.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

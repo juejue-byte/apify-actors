@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "rss-news-scraper",
+  "title": "RSS & Google News Scraper",
+  "description": "Aggregate articles from any RSS/Atom feed URLs and Google News search topics into clean, deduplicated JSON/CSV with titles, links, publishers, dates, and plain-text summaries. Built for AI newsletters, monitoring, and MCP agents.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

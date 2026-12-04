@@ -1,0 +1,84 @@
+{
+  "actors": [
+    {
+      "slug": "wayback-scraper",
+      "legacySlug": "wayback-bulk-extractor",
+      "title": "Wayback Machine Scraper",
+      "seoTitle": "Wayback Machine Scraper & Archive Extractor",
+      "seoDescription": "Extract historical snapshots, archived URLs, HTTP status codes, and page metadata from the Wayback Machine CDX API in clean JSON, CSV, or MCP.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "sec-form4-tracker",
+      "legacySlug": "sec-insider-whale-tracker",
+      "title": "SEC Form 4 Insider Tracker",
+      "seoTitle": "SEC EDGAR Form 4 Insider Trading Tracker",
+      "seoDescription": "Track real-time SEC Form 4 insider stock buys, sells, share prices, and executive titles from official SEC EDGAR filings in clean JSON or CSV.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "clinical-trials-scraper",
+      "legacySlug": "clinical-trials-lead-extractor",
+      "title": "ClinicalTrials.gov Scraper",
+      "seoTitle": "ClinicalTrials.gov Scraper & Sponsor Contacts",
+      "seoDescription": "Scrape recruiting clinical trials, sponsor companies, study phases, locations, and public trial contacts via ClinicalTrials.gov v2 API in JSON.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "polymarket-kalshi",
+      "legacySlug": "polymarket-kalshi-tracker",
+      "title": "Polymarket & Kalshi Tracker",
+      "seoTitle": "Polymarket & Kalshi Prediction Markets API",
+      "seoDescription": "Fetch live Polymarket and Kalshi prediction market odds, YES/NO probabilities, 24h volume, liquidity, and close dates from official public APIs.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "seo-auditor",
+      "legacySlug": "seo-audit-crawler",
+      "title": "SEO Audit Crawler",
+      "seoTitle": "Technical SEO Audit Crawler & Page Scorer",
+      "seoDescription": "Crawl websites to audit title tags, meta descriptions, canonicals, headings, image alt text, Open Graph tags, and broken links with a 0-100 score.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "contact-extractor",
+      "legacySlug": "website-contact-extractor",
+      "title": "Website Contact Extractor",
+      "seoTitle": "Website Contact, Email & Social Extractor",
+      "seoDescription": "Extract public business emails, phone numbers, and LinkedIn, X, Instagram, TikTok, Facebook, and YouTube links from company websites in JSON/CSV.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "hackernews-scraper",
+      "legacySlug": "hackernews-algolia-scraper",
+      "title": "Hacker News Scraper",
+      "seoTitle": "Hacker News Scraper, Show HN & Trends API",
+      "seoDescription": "Scrape Hacker News stories, Show HN launches, Ask HN threads, and comments via the official Algolia API with points, date, and keyword filters.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "appstore-reviews",
+      "legacySlug": "ios-appstore-reviews-scraper",
+      "title": "App Store Reviews Scraper",
+      "seoTitle": "iOS App Store Reviews & Ratings Scraper API",
+      "seoDescription": "Extract iOS App Store user reviews, star ratings, app versions, authors, and dates for any iPhone or iPad app via Apple's official iTunes feed.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "rss-news-scraper",
+      "legacySlug": "rss-feed-news-aggregator",
+      "title": "RSS & Google News Scraper",
+      "seoTitle": "RSS, Atom & Google News Feed Scraper API",
+      "seoDescription": "Aggregate articles from RSS/Atom feeds and Google News search topics into clean, deduplicated JSON/CSV with titles, publishers, dates & summaries.",
+      "defaultMemoryMbytes": 256
+    },
+    {
+      "slug": "fda-recalls",
+      "legacySlug": "openfda-recalls-monitor",
+      "title": "FDA Recalls Monitor",
+      "seoTitle": "FDA Food, Drug & Device Recalls Monitor API",
+      "seoDescription": "Monitor US FDA food, drug, and medical device recall reports via the official openFDA API. Filter by Class I/II/III severity, state, or keyword.",
+      "defaultMemoryMbytes": 256
+    }
+  ]
+}

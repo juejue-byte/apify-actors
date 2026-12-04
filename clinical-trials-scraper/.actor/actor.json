@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "clinical-trials-scraper",
+  "title": "ClinicalTrials.gov Scraper",
+  "description": "Extract recruiting clinical trials, sponsor organizations, study phases, locations, and public trial coordinator contacts directly from the official ClinicalTrials.gov v2 API. Ideal for biotech B2B outreach, healthcare research, and MCP agents.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "wayback-scraper",
+  "title": "Wayback Machine Scraper",
+  "description": "Extract historical snapshots, archived URLs, HTTP status codes, timestamps, and optional HTML metadata from the Internet Archive Wayback Machine CDX API. Lightweight HTTP Actor for SEO audits, domain research, and MCP AI agents.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

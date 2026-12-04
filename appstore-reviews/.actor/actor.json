@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "appstore-reviews",
+  "title": "App Store Reviews Scraper",
+  "description": "Extract recent iOS App Store user reviews, star ratings, app versions, authors, and dates for any iPhone/iPad app using Apple's official iTunes RSS JSON feed. Fast HTTP Actor for product sentiment analysis and MCP AI agents.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}

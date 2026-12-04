@@ -1,0 +1,45 @@
+{
+  "title": "RSS & Google News Aggregator Input",
+  "description": "Combine custom RSS/Atom feed URLs and/or Google News keyword queries into one deduplicated JSON/CSV dataset.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "newsQueries": {
+      "title": "Google News Search Queries",
+      "type": "array",
+      "description": "Topic or brand keywords to fetch from Google News RSS (e.g., AI agents, OpenAI, GLP-1).",
+      "editor": "stringList",
+      "prefill": ["AI agents"],
+      "example": ["AI agents", "SaaS acquisition"]
+    },
+    "feedUrls": {
+      "title": "Custom RSS / Atom Feed URLs (Optional)",
+      "type": "array",
+      "description": "Direct RSS 2.0 or Atom feed URLs (e.g., https://hnrss.org/frontpage, https://techcrunch.com/feed/).",
+      "editor": "stringList",
+      "example": ["https://hnrss.org/frontpage"]
+    },
+    "language": {
+      "title": "Google News Language",
+      "type": "string",
+      "description": "BCP-47 language code for Google News RSS results (for example, en-US, en-GB, de-DE).",
+      "default": "en-US",
+      "editor": "textfield"
+    },
+    "country": {
+      "title": "Google News Country Code",
+      "type": "string",
+      "description": "Two-letter ISO country code for Google News RSS edition (for example, US, GB, CA).",
+      "default": "US",
+      "editor": "textfield"
+    },
+    "maxItemsPerSource": {
+      "title": "Max Articles per Feed / Query",
+      "type": "integer",
+      "description": "Maximum number of articles to extract from each RSS feed or Google News query (1 to 500).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 500
+    }
+  }
+}

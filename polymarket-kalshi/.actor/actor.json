@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "polymarket-kalshi",
+  "title": "Polymarket & Kalshi Tracker",
+  "description": "Fetch live prediction market odds, YES/NO implied probabilities, 24h volume, liquidity, and close dates from Polymarket and Kalshi official public APIs. Built for quant alerts, dashboards, n8n workflows, and MCP AI agents.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024,
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md"
+}
