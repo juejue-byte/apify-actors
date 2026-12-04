@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "seo-audit-crawler",
   "title": "Technical SEO Audit & 0-100 Page Scorer",
-  "description": "Crawl any website or sitemap and generate a 0-100 technical & on-page SEO score per page. Audits title tags, meta descriptions, H1 hierarchy, canonicals, OpenGraph tags, JSON-LD structured data, missing image alt text, word count, response time, and prioritized fix hints. Lightweight HTTP crawler for SEO agencies, n8n, and MCP AI agents.",
+  "description": "Crawl public websites to score on-page SEO (0-100) and audit title tags, meta descriptions, canonicals, headings, image alt text, Open Graph tags, and broken links. Pure HTTP Actor for SEO agencies, audits, and MCP AI agents.",
   "version": "1.0",
   "meta": {
     "templateId": "python-start"

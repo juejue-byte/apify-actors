@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "wayback-bulk-extractor",
   "title": "Wayback Machine & Internet Archive Bulk Extractor",
-  "description": "Bulk extract historical snapshots, timestamps, status codes, and archived page metadata (titles, meta descriptions, headings, text excerpts) from Archive.org / Wayback Machine via the CDX API. Lightweight HTTP-only Actor built for SEO expired-domain research, competitor history, OSINT, and AI agents (MCP).",
+  "description": "Extract historical snapshots, archived URLs, HTTP status codes, timestamps, and optional HTML metadata from the Internet Archive Wayback Machine CDX API. Lightweight HTTP Actor for SEO audits, domain research, and MCP AI agents.",
   "version": "1.0",
   "meta": {
     "templateId": "python-start"

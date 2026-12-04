@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "hackernews-algolia-scraper",
   "title": "Hacker News Search, Show HN & Trends Scraper API",
-  "description": "Extract Hacker News stories, Show HN launches, Ask HN discussions, and job posts using the official Algolia HN Search API. Filter by keyword, story type, minimum points/comments, and time window. Built for tech trend monitoring, startup scouting, n8n, and MCP AI agents.",
+  "description": "Search Hacker News stories, Show HN launches, Ask HN threads, and comments via the official Algolia HN API with points, date, and keyword filters. Built for trend tracking, startup scouting, newsletters, and MCP AI agents.",
   "version": "1.0",
   "meta": {
     "templateId": "python-start"

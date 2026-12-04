@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "rss-feed-news-aggregator",
   "title": "RSS, Atom & Google News Feed Aggregator API",
-  "description": "Aggregate and parse articles from any RSS/Atom feed URLs or Google News search topics into clean, deduplicated JSON/CSV with titles, links, sources, publication dates, and stripped plain-text summaries. Lightweight HTTP/XML Actor built for AI newsletters, media monitoring, n8n, and MCP AI agents.",
+  "description": "Aggregate articles from any RSS/Atom feed URLs and Google News search topics into clean, deduplicated JSON/CSV with titles, links, publishers, dates, and plain-text summaries. Built for AI newsletters, monitoring, and MCP agents.",
   "version": "1.0",
   "meta": {
     "templateId": "python-start"

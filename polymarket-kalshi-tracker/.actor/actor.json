@@ -2,7 +2,7 @@
   "actorSpecification": 1,
   "name": "polymarket-kalshi-tracker",
   "title": "Polymarket & Kalshi Prediction Markets Tracker API",
-  "description": "Pull live prediction market odds, implied probabilities, yes/no prices, 24h volume, liquidity, open interest, and expiration dates from both Polymarket (Gamma API) and Kalshi (public v2 API) in one unified JSON/CSV schema. Filter by platform, keyword, and minimum volume. Built for quant bots, arbitrage monitors, n8n, and MCP AI agents.",
+  "description": "Fetch live prediction market odds, YES/NO implied probabilities, 24h volume, liquidity, and close dates from Polymarket and Kalshi official public APIs. Built for quant alerts, dashboards, n8n workflows, and MCP AI agents.",
   "version": "1.0",
   "meta": {
     "templateId": "python-start"
