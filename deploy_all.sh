@@ -85,7 +85,7 @@ for actor in "${TARGETS[@]}"; do
   echo "============================================================"
   echo "🚀 Pushing Actor: ${actor}"
   echo "============================================================"
-  if (cd "$ACTOR_DIR" && apify push --no-prompt); then
+  if (cd "$ACTOR_DIR" && apify push); then
     echo "✅ Deployed: ${actor}"
     SUCCEEDED+=("$actor")
   else
