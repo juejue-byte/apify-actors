@@ -186,101 +186,132 @@ if apify validate-schema --help >/dev/null 2>&1; then
 fi
 
 # Helper: rename legacy slug OR sync SEO/memory via Apify REST API v2
+# Uses Node.js built-in https module (always installed alongside apify-cli and
+# includes Mozilla CA roots, avoiding macOS Python.framework SSL cert errors).
 apify_api_helper() {
   local mode="$1"
   local slug="$2"
-  APIFY_API_TOKEN="$RESOLVED_TOKEN" python3 - "$mode" "$slug" "$SCRIPT_DIR" "$SEO_CONFIG" "$DRY_RUN" <<'PY'
-import json
-import os
-import sys
-import urllib.error
-import urllib.request
-from pathlib import Path
+  APIFY_API_TOKEN="$RESOLVED_TOKEN" node - "$mode" "$slug" "$SCRIPT_DIR" "$SEO_CONFIG" "$DRY_RUN" <<'JS'
+const fs = require("fs");
+const https = require("https");
+const path = require("path");
 
-mode, slug, root_str, seo_cfg_path, dry_run_str = sys.argv[1:6]
-dry_run = dry_run_str == "1"
-token = os.environ.get("APIFY_API_TOKEN", "").strip()
-if not token:
-    sys.exit(0)
+const [, , mode, slug, rootDir, seoCfgPath, dryRunStr] = process.argv;
+const dryRun = dryRunStr === "1";
+const token = (process.env.APIFY_API_TOKEN || "").trim();
+if (!token) process.exit(0);
 
-seo_entries = {a["slug"]: a for a in json.loads(Path(seo_cfg_path).read_text())["actors"]}
-entry = seo_entries.get(slug)
-if not entry:
-    sys.exit(0)
+const seoCfg = JSON.parse(fs.readFileSync(seoCfgPath, "utf8"));
+const entry = seoCfg.actors.find((a) => a.slug === slug);
+if (!entry) process.exit(0);
 
-headers = {
-    "Authorization": f"Bearer {token}",
-    "Content-Type": "application/json",
-    "Accept": "application/json",
+function apiCall(method, apiPath, body) {
+  return new Promise((resolve, reject) => {
+    const payload = body !== undefined ? JSON.stringify(body) : null;
+    const req = https.request(
+      {
+        hostname: "api.apify.com",
+        path: `/v2${apiPath}`,
+        method,
+        timeout: 20000,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/json",
+          ...(payload
+            ? {
+                "Content-Type": "application/json",
+                "Content-Length": Buffer.byteLength(payload),
+              }
+            : {}),
+        },
+      },
+      (res) => {
+        let raw = "";
+        res.on("data", (chunk) => (raw += chunk));
+        res.on("end", () => {
+          let parsed = {};
+          try {
+            parsed = raw ? JSON.parse(raw) : {};
+          } catch {
+            parsed = { raw };
+          }
+          resolve({ status: res.statusCode || 0, body: parsed });
+        });
+      }
+    );
+    req.on("error", reject);
+    req.on("timeout", () => req.destroy(new Error("Request timed out")));
+    if (payload) req.write(payload);
+    req.end();
+  });
 }
 
-def api_call(method: str, path: str, body=None):
-    url = f"https://api.apify.com/v2{path}"
-    data = json.dumps(body).encode("utf-8") if body is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return resp.status, json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as err:
-        raw = err.read().decode("utf-8", errors="ignore")
-        try:
-            parsed = json.loads(raw)
-        except Exception:
-            parsed = {"raw": raw}
-        return err.code, parsed
-
-status, me = api_call("GET", "/users/me")
-if status != 200:
-    print(f"⚠️  Could not query Apify API user info (HTTP {status}); skipping API sync.")
-    sys.exit(0)
-username = me.get("data", {}).get("username")
-if not username:
-    sys.exit(0)
-
-if mode == "rename":
-    legacy = entry.get("legacySlug")
-    if not legacy or legacy == slug:
-        sys.exit(0)
-    new_status, _ = api_call("GET", f"/acts/{username}~{slug}")
-    if new_status == 200:
-        sys.exit(0)  # Already exists under new short slug
-    old_status, _ = api_call("GET", f"/acts/{username}~{legacy}")
-    if old_status != 200:
-        sys.exit(0)  # Legacy Actor does not exist
-    if dry_run:
-        print(f"[dry-run] Would rename existing Apify Actor: {username}/{legacy} -> {username}/{slug}")
-        sys.exit(0)
-    upd_status, upd_body = api_call("PUT", f"/acts/{username}~{legacy}", {"name": slug})
-    if upd_status == 200:
-        print(f"🔄 Renamed existing Apify Actor in-place: {username}/{legacy} -> {username}/{slug}")
-    else:
-        msg = upd_body.get("error", {}).get("message", upd_body)
-        print(f"⚠️  Could not rename {username}/{legacy} (HTTP {upd_status}): {msg}")
-
-elif mode == "sync-seo":
-    actor_json = json.loads((Path(root_str) / slug / ".actor" / "actor.json").read_text())
-    payload = {
-        "title": entry["title"],
-        "description": actor_json["description"],
-        "seoTitle": entry["seoTitle"],
-        "seoDescription": entry["seoDescription"],
-        "defaultRunOptions": {
-            "build": "latest",
-            "memoryMbytes": entry.get("defaultMemoryMbytes", 256),
-            "timeoutSecs": 300,
-        },
+(async () => {
+  try {
+    const me = await apiCall("GET", "/users/me");
+    if (me.status !== 200) {
+      console.log(`⚠️  Could not query Apify API user info (HTTP ${me.status}); skipping API sync.`);
+      return;
     }
-    if dry_run:
-        print(f"[dry-run] Would sync SEO & 256 MB default memory for {username}/{slug}")
-        sys.exit(0)
-    upd_status, upd_body = api_call("PUT", f"/acts/{username}~{slug}", payload)
-    if upd_status == 200:
-        print(f"✨ Synced SEO metadata & 256 MB default memory for {username}/{slug}")
-        print(f"   Store URL: https://apify.com/{username}/{slug}")
-    else:
-        msg = upd_body.get("error", {}).get("message", upd_body)
-        print(f"⚠️  SEO/memory API sync skipped for {username}/{slug} (HTTP {upd_status}): {msg}")
-PY
+    const username = me.body?.data?.username;
+    if (!username) return;
+
+    if (mode === "rename") {
+      const legacy = entry.legacySlug;
+      if (!legacy || legacy === slug) return;
+
+      const existingNew = await apiCall("GET", `/acts/${username}~${slug}`);
+      if (existingNew.status === 200) return; // Already exists under short slug
+
+      const existingOld = await apiCall("GET", `/acts/${username}~${legacy}`);
+      if (existingOld.status !== 200) return; // Legacy Actor not found
+
+      if (dryRun) {
+        console.log(`[dry-run] Would rename existing Apify Actor: ${username}/${legacy} -> ${username}/${slug}`);
+        return;
+      }
+
+      const upd = await apiCall("PUT", `/acts/${username}~${legacy}`, { name: slug });
+      if (upd.status === 200) {
+        console.log(`🔄 Renamed existing Apify Actor in-place: ${username}/${legacy} -> ${username}/${slug}`);
+      } else {
+        const msg = upd.body?.error?.message || JSON.stringify(upd.body);
+        console.log(`⚠️  Could not rename ${username}/${legacy} (HTTP ${upd.status}): ${msg}`);
+      }
+    } else if (mode === "sync-seo") {
+      const actorJsonPath = path.join(rootDir, slug, ".actor", "actor.json");
+      const actorJson = JSON.parse(fs.readFileSync(actorJsonPath, "utf8"));
+      const payload = {
+        title: entry.title,
+        description: actorJson.description,
+        seoTitle: entry.seoTitle,
+        seoDescription: entry.seoDescription,
+        defaultRunOptions: {
+          build: "latest",
+          memoryMbytes: entry.defaultMemoryMbytes || 256,
+          timeoutSecs: 300,
+        },
+      };
+
+      if (dryRun) {
+        console.log(`[dry-run] Would sync SEO & 256 MB default memory for ${username}/${slug}`);
+        return;
+      }
+
+      const upd = await apiCall("PUT", `/acts/${username}~${slug}`, payload);
+      if (upd.status === 200) {
+        console.log(`✨ Synced SEO metadata & 256 MB default memory for ${username}/${slug}`);
+        console.log(`   Store URL: https://apify.com/${username}/${slug}`);
+      } else {
+        const msg = upd.body?.error?.message || JSON.stringify(upd.body);
+        console.log(`⚠️  SEO/memory API sync skipped for ${username}/${slug} (HTTP ${upd.status}): ${msg}`);
+      }
+    }
+  } catch (err) {
+    console.log(`⚠️  Apify API helper skipped (${err.message}); continuing with apify push.`);
+  }
+})();
+JS
 }
 
 # ---------------------------------------------------------------------------
