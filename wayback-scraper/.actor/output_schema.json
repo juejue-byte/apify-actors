@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Wayback Machine Scraper Output",
+  "description": "Historical Wayback Machine snapshots, timestamps, HTTP status codes, and optional HTML metadata stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Archived Snapshots",
+      "description": "Default dataset containing extracted Internet Archive Wayback Machine URL snapshots and metadata.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

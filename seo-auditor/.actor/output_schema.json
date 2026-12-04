@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEO Audit Crawler Output",
+  "description": "On-page technical SEO audit results, 0-100 page scores, metadata checks, and prioritized fix hints stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "SEO Audit Results",
+      "description": "Default dataset containing per-URL technical SEO scores, meta tag audits, heading checks, and issue summaries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

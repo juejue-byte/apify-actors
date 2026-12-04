@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ClinicalTrials.gov Scraper Output",
+  "description": "Recruiting clinical trials, sponsor companies, study phases, locations, and public trial contacts stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Clinical Trials & Contacts",
+      "description": "Default dataset containing structured ClinicalTrials.gov v2 study records and sponsor contact details.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

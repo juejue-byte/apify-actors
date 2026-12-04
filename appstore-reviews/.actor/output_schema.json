@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "App Store Reviews Scraper Output",
+  "description": "iOS App Store user reviews, star ratings, app versions, authors, and dates stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "App Store Reviews",
+      "description": "Default dataset containing extracted Apple iOS App Store customer reviews and ratings.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

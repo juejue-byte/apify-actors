@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "RSS & Google News Scraper Output",
+  "description": "Deduplicated RSS, Atom, and Google News articles with titles, links, publishers, dates, and summaries stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Aggregated News Articles",
+      "description": "Default dataset containing deduplicated articles from RSS/Atom feeds and Google News keyword queries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Hacker News Scraper Output",
+  "description": "Hacker News stories, Show HN launches, Ask HN threads, comments, points, and URLs stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Hacker News Items",
+      "description": "Default dataset containing matched Hacker News stories, comments, points, authors, and thread links.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

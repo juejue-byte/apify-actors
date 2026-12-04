@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "FDA Recalls Monitor Output",
+  "description": "US FDA food, drug, and medical device recall enforcement reports from openFDA stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "FDA Recall Reports",
+      "description": "Default dataset containing US FDA recall reports with severity class, recalling firm, state, status, and reason.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website Contact Extractor Output",
+  "description": "Public business emails, phone numbers, and social profile URLs extracted from company websites into the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Extracted Contacts",
+      "description": "Default dataset containing public emails, phone numbers, and LinkedIn, X, Instagram, TikTok, Facebook, and YouTube links per website.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

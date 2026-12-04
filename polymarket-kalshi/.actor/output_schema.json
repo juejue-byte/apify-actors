@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Polymarket & Kalshi Tracker Output",
+  "description": "Live prediction market odds, YES/NO implied probabilities, 24h volume, liquidity, and close dates stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Prediction Markets",
+      "description": "Default dataset containing live Polymarket and Kalshi market odds, volume, and probability records.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

@@ -80,9 +80,10 @@ for slug in targets:
 
     actor_json_path = actor_dir / ".actor" / "actor.json"
     input_schema_path = actor_dir / ".actor" / "input_schema.json"
+    output_schema_path = actor_dir / ".actor" / "output_schema.json"
     dataset_schema_path = actor_dir / ".actor" / "dataset_schema.json"
 
-    for req_file in (actor_json_path, input_schema_path, dataset_schema_path):
+    for req_file in (actor_json_path, input_schema_path, output_schema_path, dataset_schema_path):
         if not req_file.is_file():
             errors.append(f"{slug}: missing {req_file.relative_to(root)}")
 
@@ -105,6 +106,8 @@ for slug in targets:
         errors.append(f"{slug}: actor.json description is {len(desc)} chars (max 300)")
     if not actor_cfg.get("buildTag"):
         errors.append(f"{slug}: actor.json missing buildTag (should be 'latest')")
+    if not actor_cfg.get("output"):
+        errors.append(f"{slug}: actor.json missing output schema reference")
 
     try:
         inp = json.loads(input_schema_path.read_text())
@@ -120,6 +123,13 @@ for slug in targets:
             errors.append(f"{slug}: input_schema property '{prop}' missing 'editor'")
         if "enum" in spec and "enumTitles" in spec and len(spec["enum"]) != len(spec["enumTitles"]):
             errors.append(f"{slug}: input_schema property '{prop}' enum/enumTitles length mismatch")
+
+    try:
+        out = json.loads(output_schema_path.read_text())
+        if out.get("actorOutputSchemaVersion") != 1 or not out.get("title") or "properties" not in out:
+            errors.append(f"{slug}: output_schema.json missing required fields (actorOutputSchemaVersion, title, properties)")
+    except json.JSONDecodeError as exc:
+        errors.append(f"{slug}: invalid output_schema.json ({exc})")
 
     try:
         json.loads(dataset_schema_path.read_text())
